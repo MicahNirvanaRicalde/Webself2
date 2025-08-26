@@ -30,15 +30,15 @@
     .image-hover-container {
       position: relative;
       display: block;
-      width: 100vw;      /* stretch across full screen width */
-      max-width: 100%;   /* no cap */
+      width: 100vw;     
+      max-width: 100%;   
       margin: 0;
     }
     .image-hover-container img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 0;  /* edge-to-edge, no rounded corners */
+      border-radius: 0;  
       transition: opacity 0.3s ease-in-out;
     }
     .hover-img {
@@ -62,16 +62,53 @@
     .card h2 { font-size: 1.3rem; margin-bottom: 15px; color: #142349; }
     .card p { margin: 5px 0; color: #333; font-size: 0.95rem; }
 
-      .connect-link {
-    color: #142349;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
+    .connect-link {
+      color: #142349;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .connect-link:hover {
+      color: #f39c12;
+    }
 
-  .connect-link:hover {
-    color: #f39c12;
-  }
+    /* ==== FIXED WORK IMAGES EFFECT ==== */
+    .projects-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .work-wrapper {
+      position: relative;
+      max-width: 45%;
+      overflow: hidden;
+    }
+
+    .work-img {
+      display: block;
+      width: 100%;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: none;
+    }
+
+    /* Make work2 smaller */
+    .work-wrapper:nth-child(2) .work-img {
+      transform: scale(0.9);
+    }
+
+    /* Hover any → blur all */
+    .projects-row:hover .work-img {
+      filter: blur(4px);
+      transform: scale(1); /* reset scaling */
+    }
+
+    /* Hovered one stays sharp and enlarges */
+    .projects-row .work-wrapper:hover .work-img {
+      filter: none !important;
+      transform: scale(1.05);
+    }
   </style>
 </head>
 <body>
@@ -108,112 +145,118 @@
     <img src="assets/eduk.png" alt="education" class="img-fluid base-img">
   </div>
 
-<!-- PROJECTS -->
-<div id="projects" class="container">
-  <div class="text-center">
-    <img src="assets/bg.png" alt="project bg" class="img-fluid base-img">
-  </div>
-  <div class="row">
+  <!-- PROJECTS -->
+  <div id="projects" class="container">
+    <div class="projects-row text-center">
+      <div class="work-wrapper">
+        <img src="assets/work1.png" alt="work1" class="img-fluid work-img">
+      </div>
 
-    <!-- Card 1 -->
-    <div class="col-md-4">
-      <div class="card" data-bs-toggle="modal" data-bs-target="#orgModal" style="cursor:pointer;">
-        <h2>Organizational Involvement</h2>
-        <p>Click to view details</p>
+      <div class="work-wrapper">
+        <img src="assets/work2.png" alt="work2" class="img-fluid work-img">
       </div>
     </div>
+    <div class="row">
 
-    <!-- Card 2 -->
-    <div class="col-md-4">
-      <div class="card" data-bs-toggle="modal" data-bs-target="#skillsModal" style="cursor:pointer;">
-        <h2>Skills and Interest</h2>
-        <p>Click to view details</p>
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="card" data-bs-toggle="modal" data-bs-target="#orgModal" style="cursor:pointer;">
+          <h2>Organizational Involvement</h2>
+          <p>Click to view details</p>
+        </div>
       </div>
-    </div>
 
-    <!-- Card 3 -->
-    <div class="col-md-4">
-      <div class="card" data-bs-toggle="modal" data-bs-target="#workModal" style="cursor:pointer;">
-        <h2>Work Experience</h2>
-        <p>Click to view details</p>
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="card" data-bs-toggle="modal" data-bs-target="#skillsModal" style="cursor:pointer;">
+          <h2>Skills and Interest</h2>
+          <p>Click to view details</p>
+        </div>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- ================= MODALS ================= -->
-
-<!-- Organizational Involvement Modal -->
-<div class="modal fade" id="orgModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Organizational Involvement</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body text-start">
-        <p>SCpES-1st Year Representative SY 2023-2024</p>
-        <p>Engineering Student Council staff SY 2023-2024</p>
-        <p>UE-Jam Session Member SY 2023-2024</p>
-        <p>UE-JAM Session In-house host SY 2024-2025</p>
-        <p>SCpES-2nd Year Representative SY 2024-2025</p>  
-        <p>SCpES-VP for Secretariat SY 2024-2025</p> 
-        <p>UE-ARMS- Junior Events Management SY 2024-2025</p>                               
-        <p>UE-ARMS- President SY 2025-2026</p>
-        <p>SCpES-VP for Events and Programs SY 2025-2026</p>
-        <p>UE-Zenith EVP for Events SY 2025-2026</p>
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="card" data-bs-toggle="modal" data-bs-target="#workModal" style="cursor:pointer;">
+          <h2>Work Experience</h2>
+          <p>Click to view details</p>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Skills Modal -->
-<div class="modal fade" id="skillsModal" tabindex="-1">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Skills and Interest</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body text-start">
-        <p>Public Speaking and Hosting, Leadership and Event Management, Modeling and Fashion, Technical Skills (Word, PowerPoint, Excel)</p>
+  <!-- ================= MODALS ================= -->
+
+  <!-- Organizational Involvement Modal -->
+  <div class="modal fade" id="orgModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Organizational Involvement</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <p>SCpES-1st Year Representative SY 2023-2024</p>
+          <p>Engineering Student Council staff SY 2023-2024</p>
+          <p>UE-Jam Session Member SY 2023-2024</p>
+          <p>UE-JAM Session In-house host SY 2024-2025</p>
+          <p>SCpES-2nd Year Representative SY 2024-2025</p>  
+          <p>SCpES-VP for Secretariat SY 2024-2025</p> 
+          <p>UE-ARMS- Junior Events Management SY 2024-2025</p>                               
+          <p>UE-ARMS- President SY 2025-2026</p>
+          <p>SCpES-VP for Events and Programs SY 2025-2026</p>
+          <p>UE-Zenith EVP for Events SY 2025-2026</p>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Work Experience Modal -->
-<div class="modal fade" id="workModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Work Experience</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body text-start">
-        <p>- Volunteer Youth service music ministry (July 2018 - May 2022)</p>
-        <p>- Work Immersion Student Teacher at Springfield school of Novaliches (Oct 2022 - Jan 2023)</p>
-        <p>- Galaxy Campus Batch 2 Ambassador at Samsung PH (July 2024 - July 2025)</p>
-        <p>- Social Media Manager for Arcane Production (2024 - current)</p>
-        <p>- Social Media Manager for Aqua Project Corporation (Apr 2025 - current)</p>
+  <!-- Skills Modal -->
+  <div class="modal fade" id="skillsModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Skills and Interest</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <p>Public Speaking and Hosting, Leadership and Event Management, Modeling and Fashion, Technical Skills (Word, PowerPoint, Excel)</p>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Work Experience Modal -->
+  <div class="modal fade" id="workModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Work Experience</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-start">
+          <p>- Volunteer Youth service music ministry (July 2018 - May 2022)</p>
+          <p>- Work Immersion Student Teacher at Springfield school of Novaliches (Oct 2022 - Jan 2023)</p>
+          <p>- Galaxy Campus Batch 2 Ambassador at Samsung PH (July 2024 - July 2025)</p>
+          <p>- Social Media Manager for Arcane Production (2024 - current)</p>
+          <p>- Social Media Manager for Aqua Project Corporation (Apr 2025 - current)</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- CONNECT -->
-<div id="connect" class="container my-5 text-center">
-  <h2>Connect With Me</h2>
-  <p>Here you can reach me on social media or via email:</p>
-  <div class="d-flex justify-content-center gap-3 flex-wrap">
-    <a href="https://www.facebook.com/yourprofile" target="_blank" class="connect-link">Facebook</a>
-    <a href="https://www.instagram.com/yourprofile" target="_blank" class="connect-link">Instagram</a>
-    <a href="https://www.tiktok.com/@yourprofile" target="_blank" class="connect-link">TikTok</a>
-    <a href="https://www.linkedin.com/in/yourprofile" target="_blank" class="connect-link">LinkedIn</a>
-    <a href="mailto:youremail@example.com" target="_blank" class="connect-link">Email</a>
-    <a href="https://t.me/yourprofile" target="_blank" class="connect-link">Telegram</a>
+  <div id="connect" class="container my-5 text-center">
+    <h2>Connect With Me</h2>
+    <p>Here you can reach me on social media or via email:</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="https://www.facebook.com/yourprofile" target="_blank" class="connect-link">Facebook</a>
+      <a href="https://www.instagram.com/yourprofile" target="_blank" class="connect-link">Instagram</a>
+      <a href="https://www.tiktok.com/@yourprofile" target="_blank" class="connect-link">TikTok</a>
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank" class="connect-link">LinkedIn</a>
+      <a href="mailto:youremail@example.com" target="_blank" class="connect-link">Email</a>
+      <a href="https://t.me/yourprofile" target="_blank" class="connect-link">Telegram</a>
+    </div>
   </div>
-</div>
 
 </body>
 </html>
