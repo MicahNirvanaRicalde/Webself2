@@ -1,0 +1,110 @@
+
+    body {
+      background-color: #efecef;
+      margin: 0;
+      font-family: 'Lexend', sans-serif; 
+    }
+    body {
+  padding-top: 70px; /* Adjust based on navbar height */
+}
+    nav {
+      position: fixed;   /* Keeps it visible while scrolling */
+  top: 0;            /* Stick to top */
+  left: 0;
+  width: 100%;       /* Full width */
+  background-color: rgba(255, 255, 255, 0.5); /* Transparent background */
+  backdrop-filter: blur(10px); /* Optional: adds a glass effect */
+  padding: 10px;
+  z-index: 1000;     /* Keeps navbar on top of content */
+    }
+    .nav-link {
+      color: #142349 !important;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: #f39c12 !important; }
+    .logo { height: 40px; margin-right: 15px; transition: 0.3s ease; }
+
+    /* Full-width image containers */
+    .image-hover-container {
+      position: relative;
+      display: block;
+      width: 100vw;     
+      max-width: 100%;   
+      margin: 0;
+    }
+    .image-hover-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;  
+      transition: opacity 0.3s ease-in-out;
+    }
+    .hover-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+    }
+    .image-hover-container:hover .hover-img { opacity: 1; }
+    .image-hover-container:hover .base-img { opacity: 0; }
+
+    .card {
+      background-color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease-in-out;
+    }
+    .card:hover { box-shadow: 0px 6px 18px rgba(0,0,0,0.1); transform: translateY(-5px); }
+    .card h2 { font-size: 1.3rem; margin-bottom: 15px; color: #142349; }
+    .card p { margin: 5px 0; color: #333; font-size: 0.95rem; }
+
+    .connect-link {
+      color: #142349;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .connect-link:hover {
+      color: #f39c12;
+    }
+
+    /* ==== FIXED WORK IMAGES EFFECT ==== */
+    .projects-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .work-wrapper {
+      position: relative;
+      max-width: 45%;
+      overflow: hidden;
+    }
+
+    .work-img {
+      display: block;
+      width: 100%;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: none;
+    }
+
+    /* Make work2 smaller */
+    .work-wrapper:nth-child(2) .work-img {
+      transform: scale(0.9);
+    }
+
+    /* Hover any → blur all */
+    .projects-row:hover .work-img {
+      filter: blur(4px);
+      transform: scale(1); /* reset scaling */
+    }
+
+    /* Hovered one stays sharp and enlarges */
+    .projects-row .work-wrapper:hover .work-img {
+      filter: none !important;
+      transform: scale(1.05);
+    }
